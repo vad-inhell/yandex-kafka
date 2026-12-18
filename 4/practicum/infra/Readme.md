@@ -47,8 +47,11 @@ python3 ./consumer.py
 
 # 9. prometheus/grafana/kafka-ui/debezium-ui  
 http://ext_ip:9090
+
 http://ext_ip:3000 креды дефолтные
+
 http://ext_ip:8085 
+
 http://ext_ip:8082 
 
 # 10. даем жару без регистрации и смс - смотрим в графану
