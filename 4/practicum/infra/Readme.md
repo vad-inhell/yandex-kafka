@@ -56,12 +56,14 @@ http://ext_ip:8082
 
 # 10. даем жару без регистрации и смс - смотрим в графану
 #100 пользователей циклом
+
 for i in $(seq 1 100); do
   docker exec -it postgres psql -U postgres-user -d customers -c \
     "INSERT INTO users (name, email) VALUES ('User $i', 'user$i@test.com');"
 done
 
 #200 заказов
+
 for i in $(seq 1 200); do
   user_id=$(( (RANDOM % 100) + 1 ))
   docker exec -it postgres psql -U postgres-user -d customers -c \
