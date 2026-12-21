@@ -1,0 +1,29 @@
+lowercaseOutputName: true
+rules:
+  # Статус задач Kafka Connect (для панели Failed Tasks)
+  - pattern: 'kafka.connect<type=connector-task-metrics, connector=(.+), task=(.+)><>status: ([a-z-]+)'
+    name: kafka_connect_connector_status
+    value: 1
+    labels:
+      connector: "$1"
+      task: "$2"
+      status: "$3"
+    type: GAUGE
+
+  # Debezium Lag — ОБРАТИ ВНИМАНИЕ: пробел после КАЖДОЙ запятой!
+  - pattern: 'debezium\.postgres<type=connector-metrics, context=(.+), server=(.+)><>MilliSecondsBehindSource'
+    name: debezium_milliseconds_behind_source
+    type: GAUGE
+    labels:
+      context: "$1"
+      server: "$2"
+    help: "Debezium lag in milliseconds behind the source database"
+
+  # Debezium Connected — тоже с пробелами
+  - pattern: 'debezium\.postgres<type=connector-metrics, context=(.+), server=(.+)><>Connected'
+    name: debezium_connected
+    type: GAUGE
+    labels:
+      context: "$1"
+      server: "$2"
+    help: "Debezium connection status (1 = connected, 0 = disconnected)"
